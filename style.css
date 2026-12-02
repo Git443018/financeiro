@@ -1,0 +1,59 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #0f172a; color: white; }
+header { text-align: center; padding: 30px 15px; }
+header h1 { font-size: 1.8rem; }
+header p { color: #94a3b8; margin-top: 5px; font-size: 0.95rem; }
+main { max-width: 800px; margin: 0 auto; padding: 20px; }
+.cards { display: flex; gap: 15px; margin-bottom: 20px; }
+.card { background: #1e293b; padding: 20px; border-radius: 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card strong { font-size: 1.2rem; word-break: break-word; }
+.card.entrada strong { color: #22c55e; }
+.card.saida strong { color: #ef4444; }
+.card.saldo { background: #2563eb; position: relative; }
+.card.saldo #btnOlho { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.2); color: white; padding: 6px 8px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.acoes input { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: none; }
+button { cursor: pointer; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; }
+#btnNova { background: #22c55e; color: white; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros button { background: #1e293b; color: white; }
+.filtros button.ativo { background: #2563eb; color: white; }
+#listaTransacoes { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+#listaTransacoes li { background: #1e293b; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#listaTransacoes li > div:first-child { min-width: 0; }
+#listaTransacoes li > div:first-child strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.valor-entrada { color: #22c55e; font-weight: bold; white-space: nowrap; }
+.valor-saida { color: #ef4444; font-weight: bold; white-space: nowrap; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; padding: 15px; z-index: 100; }
+.modal-conteudo { background: #1e293b; padding: 25px; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 380px; max-height: 90vh; overflow-y: auto; }
+.modal-conteudo input, .modal-conteudo select { padding: 12px; border-radius: 8px; border: none; width: 100%; font-size: 16px; }
+#btnSalvar { background: #22c55e; color: white; }
+.escondido { display: none !important; }
+
+/* ===== RESPONSIVO ===== */
+
+/* TABLET - até 700px */
+@media (max-width: 700px) {
+  main { padding: 15px; }
+  .cards { flex-wrap: wrap; }
+  .card.saldo { flex-basis: 100%; order: -1; }
+  .card { padding: 16px; }
+  .acoes { flex-direction: column; align-items: stretch; }
+  #btnNova { width: 100%; padding: 14px; font-size: 1rem; }
+  .filtros { justify-content: space-between; }
+  .filtros button { flex: 1; padding: 12px 5px; font-size: 0.85rem; }
+  .acoes input { width: 100%; }
+}
+
+/* CELULAR - até 480px */
+@media (max-width: 480px) {
+  header { padding: 20px 10px; }
+  header h1 { font-size: 1.5rem; }
+  .cards { flex-direction: column; gap: 10px; }
+  .card { flex-direction: row; justify-content: space-between; align-items: center; }
+  .card strong { font-size: 1.05rem; }
+  #listaTransacoes li { flex-direction: column; align-items: flex-start; }
+  #listaTransacoes li > div:last-child { display: flex; justify-content: space-between; width: 100%; align-items: center; }
+  .modal-conteudo { padding: 20px; border-radius: 16px 16px 0 0; position: fixed; bottom: 0; left: 0; right: 0; max-width: none; }
+  .modal { align-items: flex-end; padding: 0; }
+}

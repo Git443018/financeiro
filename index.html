@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Pro - Seu Dinheiro no Controle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>💰 Finance Pro</h1>
+    <p>Seu dinheiro no controle, sem complicação</p>
+  </header>
+
+  <main>
+    <!-- CARDS DE RESUMO -->
+    <section class="cards">
+      <div class="card entrada">
+        <span>Entradas</span>
+        <strong id="totalEntradas">R$ 0,00</strong>
+      </div>
+      <div class="card saida">
+        <span>Saídas</span>
+        <strong id="totalSaidas">R$ 0,00</strong>
+      </div>
+      <div class="card saldo">
+        <span>Saldo Total</span>
+        <strong id="saldoTotal">R$ 0,00</strong>
+        <button id="btnOlho">👁️</button>
+      </div>
+    </section>
+
+    <!-- BOTÃO + FILTROS -->
+    <section class="acoes">
+      <button id="btnNova">+ Nova Transação</button>
+      <div class="filtros">
+        <button data-filtro="todas" class="ativo">Todas</button>
+        <button data-filtro="entrada">Entradas</button>
+        <button data-filtro="saida">Saídas</button>
+      </div>
+      <input type="text" id="pesquisa" placeholder="🔍 Pesquisar...">
+    </section>
+
+    <!-- LISTA -->
+    <ul id="listaTransacoes"></ul>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal escondido">
+    <div class="modal-conteudo">
+      <h2>Nova Transação</h2>
+      <input type="text" id="descricao" placeholder="Descrição ex: Salário, iFood">
+      <input type="number" id="valor" placeholder="Valor ex: 1500">
+      <select id="tipo">
+        <option value="entrada">Entrada 💚</option>
+        <option value="saida">Saída ❤️</option>
+      </select>
+      <select id="categoria">
+        <option>Salário</option>
+        <option>Alimentação</option>
+        <option>Transporte</option>
+        <option>Lazer</option>
+        <option>Outros</option>
+      </select>
+      <input type="date" id="data">
+      <button id="btnSalvar">Salvar</button>
+      <button id="btnFechar">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
